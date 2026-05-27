@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 145 100% 47%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 7%;
+    --secondary-foreground: 0 0% 81%;
+    --muted: 0 0% 7%;
+    --muted-foreground: 0 0% 53%;
+    --accent: 195 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 10%;
+    --input: 0 0% 10%;
+    --ring: 145 100% 47%;
+    --radius: 0.625rem;
+  }
+
+  body {
+    @apply bg-black text-white;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .font-mono-accent {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .liquid-glass {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px) saturate(110%);
+    -webkit-backdrop-filter: blur(12px) saturate(110%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 8px 32px 0 rgba(0, 0, 0, 0.37),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 0 20px rgba(255, 255, 255, 0.03);
+  }
+
+  .liquid-glass-strong {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(20px) saturate(120%);
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 8px 32px 0 rgba(0, 0, 0, 0.5),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+      inset 0 0 20px rgba(255, 255, 255, 0.04);
+  }
+
+  .kinetic-text {
+    position: absolute;
+    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 12vw;
+    white-space: nowrap;
+    color: #ffffff;
+    text-shadow:
+      1px 1px 0 rgba(0, 238, 90, 0.2),
+      2px 2px 0 rgba(0, 238, 90, 0.2),
+      3px 3px 0 rgba(0, 238, 90, 0.15),
+      4px 4px 0 rgba(0, 238, 90, 0.1),
+      5px 5px 0 rgba(0, 238, 90, 0.05),
+      6px 6px 0 rgba(0, 0, 0, 0.8),
+      7px 7px 0 rgba(0, 0, 0, 0.7),
+      8px 8px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  .page-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    z-index: 9999;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-neon {
+    color: #00ee5a;
+  }
+
+  .bg-neon {
+    background-color: #00ee5a;
+  }
+
+  .bg-neon-hover:hover {
+    background-color: #00ff88;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
